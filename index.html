@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Class 1 Learning App</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f7f7f7;
+        margin: 0;
+        text-align: center;
+    }
+    header {
+        background: #4CAF50;
+        color: white;
+        padding: 15px;
+        font-size: 24px;
+    }
+    nav {
+        background: #333;
+        padding: 10px;
+    }
+    nav button {
+        background: #555;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    nav button:hover {
+        background: #4CAF50;
+    }
+    .content {
+        padding: 20px;
+    }
+    .flashcard img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+    .quiz {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 400px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    button.answer {
+        background: #4CAF50;
+        color: white;
+        border: none;
+        padding: 10px;
+        margin: 5px;
+        cursor: pointer;
+    }
+    button.answer:hover {
+        background: #45a049;
+    }
+</style>
+</head>
+<body>
+
+<header>Class 1 Learning App</header>
+
+<nav>
+    <button onclick="showSection('home')">My Home</button>
+    <button onclick="showSection('body')">My Body</button>
+    <button onclick="showSection('food')">Kinds of Food</button>
+    <button onclick="showSection('health')">Health & Fitness</button>
+    <button onclick="showSection('quiz')">Quiz</button>
+</nav>
+
+<div class="content" id="content"></div>
+
+<script>
+const data = {
+    home: [
+        {img:"https://i.ibb.co/pKm7MLW/house.jpg", text:"This is a house"},
+        {img:"https://i.ibb.co/F8fHFG4/bedroom.jpg", text:"This is a bedroom"},
+        {img:"https://i.ibb.co/LktWRk1/kitchen.jpg", text:"This is a kitchen"}
+    ],
+    body: [
+        {img:"https://i.ibb.co/4R9fy3v/head.jpg", text:"This is the head"},
+        {img:"https://i.ibb.co/0FJm7hn/hand.jpg", text:"This is a hand"},
+        {img:"https://i.ibb.co/0sPzCXV/leg.jpg", text:"This is a leg"}
+    ],
+    food: [
+        {img:"https://i.ibb.co/BZt3Qy2/fruits.jpg", text:"These are fruits"},
+        {img:"https://i.ibb.co/vzH5Rj4/vegetables.jpg", text:"These are vegetables"},
+        {img:"https://i.ibb.co/7rjFT3w/grains.jpg", text:"These are grains"}
+    ],
+    health: [
+        {img:"https://i.ibb.co/3cvMxS0/exercise.jpg", text:"Exercise keeps us fit"},
+        {img:"https://i.ibb.co/wBJ5hfD/washhands.jpg", text:"Wash hands regularly"},
+        {img:"https://i.ibb.co/52T9bLj/sleep.jpg", text:"Good sleep is important"}
+    ]
+};
+
+const quizQuestions = [
+    {q: "What room do we cook food in?", options: ["Bedroom", "Kitchen", "Bathroom"], answer: "Kitchen"},
+    {q: "Which body part helps us see?", options: ["Eyes", "Ears", "Legs"], answer: "Eyes"},
+    {q: "Which food is a fruit?", options: ["Apple", "Carrot", "Rice"], answer: "Apple"},
+    {q: "What should we do to stay clean?", options: ["Exercise", "Wash hands", "Sleep"], answer: "Wash hands"}
+];
+
+function showSection(section) {
+    const container = document.getElementById('content');
+    container.innerHTML = "";
+
+    if (section === 'quiz') {
+        startQuiz();
+        return;
+    }
+
+    data[section].forEach(item => {
+        const div = document.createElement('div');
+        div.className = "flashcard";
+        div.innerHTML = `<img src="${item.img}" alt=""><p>${item.text}</p>`;
+        container.appendChild(div);
+    });
+}
+
+let currentQ = 0;
+let score = 0;
+
+function startQuiz() {
+    currentQ = 0;
+    score = 0;
+    showQuestion();
+}
+
+function showQuestion() {
+    const container = document.getElementById('content');
+    if (currentQ >= quizQuestions.length) {
+        container.innerHTML = `<h2>Quiz Completed!</h2><p>Your score: ${score}/${quizQuestions.length}</p>`;
+        return;
+    }
+
+    const qData = quizQuestions[currentQ];
+    let html = `<div class="quiz"><h3>${qData.q}</h3>`;
+    qData.options.forEach(opt => {
+        html += `<button class="answer" onclick="checkAnswer('${opt}')">${opt}</button>`;
+    });
+    html += `</div>`;
+    container.innerHTML = html;
+}
+
+function checkAnswer(selected) {
+    if (selected === quizQuestions[currentQ].answer) {
+        score++;
+        alert("Correct!");
+    } else {
+        alert("Wrong! Correct answer: " + quizQuestions[currentQ].answer);
+    }
+    currentQ++;
+    showQuestion();
+}
+
+// Show default section
+showSection('home');
+</script>
+
+</body>
+</html>
